@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rialo CrossyFluffle - Web3 Gaming Experience</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <span class="logo-emoji">🐇</span>
+        <span class="logo-text">Rialo CrossyFluffle</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+      </ul>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      <button id="connectBtn" class="btn-connect" onclick="connectWallet()">Connect Wallet</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#stats">Stats</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#deploy">Deploy</a>
+    <button class="btn-connect" onclick="connectWallet()">Connect Wallet</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Play On-Chain</h1>
+      <p class="hero-subtitle">Web3 made smooth, automated, and actually fun to use</p>
+      
+      <div class="hero-code-block">
+        <div class="code-header">↪ enterGame()</div>
+        <code id="typedLine" class="code-line"></code>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="enterGame()">🎮 Enter Game - 0.001 ETH</button>
+        <button class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+      </div>
+
+      <div class="blockchain-info">
+        <span class="block-label">Current Block:</span>
+        <span id="blockNum" class="block-number">19284731</span>
+        <span class="chain-label">📍 Sepolia Network</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About CrossyFluffle</h2>
+      <p>
+        Rialo CrossyFluffle bridges the gap between Web2 and Web3. Experience seamless on-chain gaming 
+        where the technology works for you, not the other way around.
+      </p>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Entry</h3>
+          <p>Connect your wallet and start playing in seconds</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure & Transparent</h3>
+          <p>All transactions on-chain with full transparency</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">👑</div>
+          <h3>NFT Rewards</h3>
+          <p>Earn NFTs and compete on the global leaderboard</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🌍</div>
+          <h3>Global Community</h3>
+          <p>Play with players from around the world</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section id="stats" class="stats">
+    <div class="container">
+      <h2>Game Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Players</div>
+          <div class="stat-val" data-target="15420">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Games</div>
+          <div class="stat-val" data-target="3847">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total TVL</div>
+          <div class="stat-val" data-target="285">0</div>
+          <div class="stat-unit">ETH</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">NFTs Issued</div>
+          <div class="stat-val" data-target="5234">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section id="leaderboard" class="leaderboard">
+    <div class="container">
+      <div class="leaderboard-header">
+        <h2>Global Leaderboard</h2>
+        <button class="btn-refresh" onclick="refreshLeaderboard()">↺ Refresh</button>
+      </div>
+      
+      <div class="leaderboard-table">
+        <div class="lb-header">
+          <div class="lb-rank">Rank</div>
+          <div class="lb-player">Player</div>
+          <div class="lb-score">Score</div>
+          <div class="lb-games">Games</div>
+          <div class="lb-nfts">NFTs</div>
+          <div class="lb-status">Status</div>
+        </div>
+        <div id="lbBody" class="lb-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deploy Guide Section -->
+  <section id="deploy" class="deploy">
+    <div class="container">
+      <h2>Smart Contract Deployment</h2>
+      <p>Deploy your own CrossyFluffle instance using this contract:</p>
+      
+      <div class="code-block">
+        <div class="code-header">Solidity Contract</div>
+        <pre id="deployCode"><code>pragma solidity ^0.8.0;
+
+contract CrossyFluffle {
+    uint256 public entryFee = 0.001 ether;
+    address public owner;
+    
+    event PlayerEntered(address indexed player, uint256 amount);
+    
+    constructor() {
+        owner = msg.sender;
+    }
+    
+    function enterGame() external payable {
+        require(msg.value == entryFee, "Incorrect entry fee");
+        emit PlayerEntered(msg.sender, msg.value);
+        // Game logic here
+    }
+    
+    function withdrawFees() external {
+        require(msg.sender == owner, "Only owner can withdraw");
+        payable(owner).transfer(address(this).balance);
+    }
+}</code></pre>
+      </div>
+      
+      <button class="btn-primary" onclick="copyCode()">📋 Copy Contract</button>
+    </div>
+  </section>
+
+  <!-- Wallet Connection Modal -->
+  <div id="walletModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Connect Wallet</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="wallet-option" onclick="connectMetaMask()">
+          <span class="wallet-icon">🦊</span>
+          <span class="wallet-name">MetaMask</span>
+        </button>
+        <p class="wallet-info">More wallets coming soon...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Rialo CrossyFluffle. Bridging Web2 and Web3 gaming.</p>
+      <div class="footer-links">
+        <a href="#">Twitter</a> | 
+        <a href="#">Discord</a> | 
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
